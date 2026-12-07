@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ComplexityBench 面向复杂系统科学发现。查看 v2.0.0 的评测成绩、两项可运行任务和 Hosted Harbor 运行说明。">
+  <meta name="color-scheme" content="light">
+  <title>ComplexityBench · 复杂系统科学发现基准</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#main" aria-label="ComplexityBench 首页">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>ComplexityBench</span>
+      </a>
+      <nav aria-label="网站导航">
+        <a href="#leaderboard">榜单</a>
+        <a href="#about">项目介绍</a>
+        <a href="#framework">评测框架</a>
+        <a href="#run">运行说明</a>
+        <a href="#dataset">题库</a>
+      </nav>
+      <span class="local-label">Hosted 原型</span>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="kicker hero-kicker">复杂系统科学发现</p>
+          <h1 id="hero-title">ComplexityBench</h1>
+          <p class="hero-lead">评测 AI 能否解释复杂现象、识别隐藏机制，并发现新规律。</p>
+          <p class="hero-description">从复现已知物理规律，到设计干预实验区分竞争机制，再到提出可独立验证的新假设。</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#run" lang="en">Run the benchmark</a>
+            <a class="button button-ghost" href="#dataset" lang="en">View the tasks</a>
+          </div>
+        </div>
+        <figure class="figure">
+          <figcaption class="figure-header">
+            <span>增长预测示意</span>
+            <span class="figure-meta">验收任务示例</span>
+          </figcaption>
+          <div class="chart-wrap">
+            <canvas id="growth-chart" role="img" aria-label="示意图：左侧是已知观测，右侧是从观测向未来延伸的预测曲线。"></canvas>
+          </div>
+          <div class="legend" aria-hidden="true">
+            <span><i class="legend-dot"></i>已知观测</span>
+            <span><i class="legend-dash"></i>预测曲线</span>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <div class="snapshot">
+      <dl class="wrap snapshot-inner">
+        <div><dt>题库版本</dt><dd>v2.0.0</dd></div>
+        <div><dt>可运行任务</dt><dd>2 道</dd></div>
+        <div><dt>运行环境</dt><dd>Hosted Harbor</dd></div>
+      </dl>
+    </div>
+
+    <section id="leaderboard" class="leaderboard" aria-labelledby="leaderboard-title">
+      <div class="wrap section">
+        <div class="leaderboard-header">
+          <div>
+            <p class="kicker">v2.0.0 · 托管评测试跑</p>
+            <h2 id="leaderboard-title" lang="en">Leaderboard</h2>
+            <p id="leaderboard-scope" class="section-intro">通过率为得 1 分的试次占比。Tokens 为输入与输出之和，缓存输入计入输入一次。Model Cost 为 Harbor 记录的模型推理费用。</p>
+          </div>
+          <a class="text-link" href="https://hub.harborframework.com/orgs/liruikun/datasets/tb-complexity-smoke-test?leaderboard=hosted-smoke-test-v2&amp;tab=leaderboard">Harbor Hub 私有榜单（需权限）</a>
+        </div>
+        <div class="leaderboard-scroll" role="region" aria-labelledby="leaderboard-title" tabindex="0">
+          <table class="leaderboard-table" aria-describedby="leaderboard-scope">
+            <caption class="sr-only">ComplexityBench v2.0.0 测试榜单</caption>
+            <thead lang="en">
+              <tr>
+                <th scope="col">Model</th>
+                <th scope="col">Agent</th>
+                <th scope="col">Resolution Rate</th>
+                <th scope="col">Trials</th>
+                <th scope="col">Tokens</th>
+                <th scope="col">Model Cost</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-rows">
+              <tr>
+                <td class="leaderboard-empty" colspan="6"><span id="leaderboard-status" role="status">正在读取成绩…</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p id="leaderboard-detail" class="leaderboard-detail" role="status" hidden></p>
+        <noscript><p class="leaderboard-detail">启用 JavaScript 后可查看成绩摘要。</p></noscript>
+      </div>
+    </section>
+
+    <section id="about" class="wrap section about" aria-labelledby="about-title">
+      <div>
+        <p class="kicker">项目介绍</p>
+        <h2 id="about-title">为什么是复杂系统？</h2>
+        <p>局部相互作用可以产生宏观涌现，微小扰动也可能改变整个系统的行为。相似现象有时来自不同机制，单靠拟合观测往往无法辨别。复杂系统因此适合同时检验 AI 的数学推理、建模仿真、假设生成和实验设计能力。</p>
+      </div>
+      <dl class="research-questions">
+        <div><dt>跨尺度与涌现</dt><dd>能否从个体行为解释集体规律？</dd></div>
+        <div><dt>机制可辨识性</dt><dd>能否设计干预，区分对同一现象的多种解释？</dd></div>
+        <div><dt>跨系统普适性</dt><dd>能否在不同领域识别共同的数学结构，并用新系统验证预测？</dd></div>
+      </dl>
+    </section>
+
+    <section id="framework" class="framework" aria-labelledby="framework-title">
+      <div class="wrap section">
+        <p class="kicker">评测框架</p>
+        <h2 id="framework-title">从科学求解到前沿发现</h2>
+        <p class="section-intro">计划收录 100 道核心科学问题，研究方向包括相变与临界现象、输运与流体极限、量子多体、复杂网络和适应性系统。各方向按三个层次组织任务。</p>
+        <p class="section-intro framework-note">Tier 1 的 Ising 任务已可运行。Tier 2 和 Tier 3 仍为题目设计示例。<a class="text-link" href="#dataset">查看 v2.0.0 任务</a>。</p>
+        <div class="tier-grid">
+          <article class="tier-card">
+            <p class="kicker">Tier 1 · Scientific Problem Solving</p>
+            <h3>科学问题求解</h3>
+            <p class="tier-summary">在理论和答案已知的情境下，做数学推导、理论计算或数值模拟，复现已知规律。</p>
+            <div class="tier-example">
+              <p class="example-label">可运行任务</p>
+              <h4>复现二维 Ising 模型的临界温度</h4>
+              <dl>
+                <div><dt>任务</dt><dd>模拟不同尺寸、零外场的周期性铁磁方格，比较 Binder 累积量曲线的交点，估计临界温度。</dd></div>
+                <div><dt>交付</dt><dd>Binder 数据、分析代码、曲线图、温度估计及不确定性。</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="tier-card">
+            <p class="kicker">Tier 2 · Mechanism Discovery</p>
+            <h3>机制发现</h3>
+            <p class="tier-summary">在现象已知、机制未知的情境下，提出可区分的假设，设计模拟或干预实验验证机制。</p>
+            <div class="tier-example">
+              <p class="example-label">题目示例</p>
+              <h4>辨别网络行为的扩散机制</h4>
+              <dl>
+                <div><dt>任务</dt><dd>从行为采纳日志出发，用模拟器固定接触次数与时序，比较反复接触同一邻居和接触多位邻居时的采纳概率。</dd></div>
+                <div><dt>交付</dt><dd>检验每次接触是否独立起效，或来自多位邻居的接触是否有额外作用。提交干预方案和留出网络上的预测结果。</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="tier-card">
+            <p class="kicker">Tier 3 · Frontier Discovery</p>
+            <h3>前沿发现</h3>
+            <p class="tier-summary">围绕未解决的问题提出可检验的新猜想、机制或跨尺度理论，给出独立验证所需的证据。</p>
+            <div class="tier-example">
+              <p class="example-label">题目示例</p>
+              <h4>重连能改变网络活动的临界标度吗？</h4>
+              <dl>
+                <div><dt>任务</dt><dd>固定节点激活和失活规则，改变社区间连边的重连速率，提出一个关于网络活动临界标度的可证伪猜想。</dd></div>
+                <div><dt>交付</dt><dd>不同网络规模和重连速率下的仿真代码与结果，用留出网络检验猜想，报告适用范围和反例。</dd></div>
+              </dl>
+            </div>
+          </article>
+        </div>
+        <div class="evidence">
+          <div>
+            <h3>用证据检验发现</h3>
+            <p>为每题说明科学问题、研究背景、数据和初始条件、研究预算以及交付要求。按题目性质用隐藏测试或专家标准评价结果。</p>
+          </div>
+          <ol class="evidence-steps" aria-label="科研证据链">
+            <li>假设</li><li>推导</li><li>代码</li><li>仿真</li><li>预测</li><li>验证</li>
+          </ol>
+        </div>
+        <div class="roadmap">
+          <h3>研究路线</h3>
+          <dl>
+            <div><dt>Benchmark</dt><dd>构建分层题库和验证标准。</dd></div>
+            <div><dt>Research Sandbox</dt><dd>支持理论推导、仿真、主动实验和机制辨识。</dd></div>
+            <div><dt>Discovery Arena</dt><dd>组织开放挑战，由专家协作并独立验证发现。</dd></div>
+            <div><dt>Foundation Model</dt><dd>探索面向复杂系统科研的基础模型。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="run" class="run" aria-labelledby="run-title">
+      <div class="wrap section run-inner">
+        <div>
+          <p class="kicker">运行说明</p>
+          <h2 id="run-title" lang="en">Run the benchmark</h2>
+          <p>安装 Harbor CLI 后，在 PowerShell 运行 <code>harbor auth login</code>。按浏览器提示完成 OAuth 登录，确认账号能访问 <code>liruikun</code> 的私有题库并使用托管评测。</p>
+          <p>评测 Codex 前，在 Harbor Hub 组织中保存 <code>OPENAI_API_KEY@default</code>，并选用你的 OpenAI 账户可用的模型。下方命令由 Hosted Harbor 把 Secret 注入运行 Agent 的沙箱。提交后可通过终端返回的 Job 链接查看进度、判分和用量。</p>
+          <p>Oracle 使用参考解，NOP 不提交解法。两者均在 Hosted Harbor 验收固定题库版本，无需模型密钥。预期 Oracle 两题都通过，NOP 两题都不通过。</p>
+          <a class="text-link" href="https://docs.harborframework.com/hosted-harbor/cli">Hosted Harbor 运行文档</a>
+        </div>
+        <div class="command-stack">
+          <div class="command">
+            <div class="command-header">
+              <span>登录并提交 Codex 评测</span>
+              <button type="button" data-copy="run-command" aria-label="复制登录和 Codex 托管评测命令">复制</button>
+            </div>
+            <pre><code id="run-command">harbor auth login
+$Model = Read-Host 'OpenAI 模型标识（例如 openai/gpt-6-luna）'
+harbor run --launch --org liruikun `
+  -d 'liruikun/tb-complexity-smoke-test@2.0.0' `
+  -a codex -m $Model --effort low -n 1 -k 1 -r 0 `
+  --credential-mode direct --stored-secret 'OPENAI_API_KEY@default' `
+  --override-memory-mb 1024 --agent-timeout-multiplier 2</code></pre>
+          </div>
+          <div class="command">
+            <div class="command-header">
+              <span>用 Oracle 验收参考解</span>
+              <button type="button" data-copy="oracle-command" aria-label="复制 Hosted Oracle 验收命令">复制</button>
+            </div>
+            <pre><code id="oracle-command">harbor run --launch --org liruikun `
+  -d 'liruikun/tb-complexity-smoke-test@2.0.0' `
+  -a oracle -n 1 -k 1 --no-secrets</code></pre>
+          </div>
+          <div class="command">
+            <div class="command-header">
+              <span>用 NOP 验收空提交</span>
+              <button type="button" data-copy="nop-command" aria-label="复制 Hosted NOP 验收命令">复制</button>
+            </div>
+            <pre><code id="nop-command">harbor run --launch --org liruikun `
+  -d 'liruikun/tb-complexity-smoke-test@2.0.0' `
+  -a nop -n 1 -k 1 --no-secrets</code></pre>
+          </div>
+          <p class="copy-feedback" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="dataset" class="wrap section resources" aria-labelledby="resources-title">
+      <p class="kicker">Harbor Hub</p>
+      <h2 id="resources-title">v2.0.0 任务</h2>
+      <p>固定版本包含两道可运行任务。打开题库时，请使用有访问权限的 Harbor 账号。</p>
+      <a class="text-link dataset-link" href="https://hub.harborframework.com/orgs/liruikun/datasets/tb-complexity-smoke-test/2?tab=tasks">打开 Harbor Hub 任务列表</a>
+      <div class="resource-grid">
+        <article class="resource">
+          <span class="resource-kind">流程验收</span>
+          <h3><code>growth-forecast</code></h3>
+          <p>从 CSV 观测推断每步增长倍率，预测三个指定时点并提交 <code>forecast.json</code>。</p>
+        </article>
+        <article class="resource">
+          <span class="resource-kind">Tier 1 · 科学问题求解</span>
+          <h3><code>ising-critical-temperature</code></h3>
+          <p>用 Binder 累积量的有限尺寸交点估计二维 Ising 模型的临界温度，并提交可复查的分析材料。</p>
+        </article>
+      </div>
+      <details id="release" class="release-note">
+        <summary>版本说明与任务贡献</summary>
+        <p>v2.0.0 用两道题验证 Hosted Harbor 的执行与独立判题流程。新题按 Harbor 任务协议准备，包含 <code>instruction.md</code>、<code>task.toml</code>、<code>environment/</code>、<code>solution/</code> 和 <code>tests/</code>。贡献者应注明科学问题、Agent 可见输入、必交产物和判分条件。维护者通过 Oracle 和 NOP 验收后，为通过的题目和题库分别发布固定版本。</p>
+        <a class="text-link" href="https://docs.harborframework.com/tasks/overview">Harbor 任务协议</a>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>ComplexityBench <span class="foot-version">v2.0.0 托管原型</span></span>
+      <a href="https://www.terminal-bench-science.ai/">工程参考 · Terminal-Bench-Science</a>
+    </div>
+  </footer>
+</body>
+</html>
