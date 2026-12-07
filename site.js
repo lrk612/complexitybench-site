@@ -97,41 +97,56 @@ function validateSummary(value) {
     && typeof completed_at === 'string' && Number.isFinite(Date.parse(completed_at));
 }
 
+function createLeaderboardRow(entry) {
+  const cost = entry.model_cost_usd;
+  const values = [
+    entry.model,
+    entry.agent,
+    rateFormat.format(entry.resolution_rate),
+    `${countFormat.format(entry.passed_trials)} / ${countFormat.format(entry.total_trials)}`,
+    entry.tokens == null ? '—' : countFormat.format(entry.tokens),
+    cost == null ? '—' : cost > 0 && cost < .000001 ? '<$0.000001' : usdFormat.format(cost),
+  ];
+  const row = document.createElement('tr');
+  values.forEach((value, index) => {
+    const cell = document.createElement(index === 0 ? 'th' : 'td');
+    if (index === 0) cell.scope = 'row';
+    if (index === 2) cell.className = 'leaderboard-rate';
+    cell.textContent = value;
+    row.append(cell);
+  });
+  return row;
+}
+
 async function loadLeaderboard() {
   const rows = document.querySelector('#leaderboard-rows');
   const status = document.querySelector('#leaderboard-status');
   const detail = document.querySelector('#leaderboard-detail');
+  const unpublished = '本版托管评测成绩尚未发布。';
 
   try {
     const response = await fetch('./leaderboard.json', { cache: 'no-cache' });
     if (response.status === 404) {
-      status.textContent = '本版托管评测成绩尚未发布。';
+      status.textContent = unpublished;
       return;
     }
     if (!response.ok) throw new Error('Leaderboard request failed');
-    const entry = await response.json();
-    if (!validateSummary(entry)) throw new Error('Invalid leaderboard summary');
+    const payload = await response.json();
+    const entries = Array.isArray(payload) ? [...payload] : [payload];
+    if (!entries.length) {
+      status.textContent = unpublished;
+      return;
+    }
+    if (!entries.every(validateSummary)) throw new Error('Invalid leaderboard summary');
 
-    const cost = entry.model_cost_usd;
-    const values = [
-      entry.model,
-      entry.agent,
-      rateFormat.format(entry.resolution_rate),
-      `${countFormat.format(entry.passed_trials)} / ${countFormat.format(entry.total_trials)}`,
-      entry.tokens == null ? '—' : countFormat.format(entry.tokens),
-      cost == null ? '—' : cost > 0 && cost < .000001 ? '<$0.000001' : usdFormat.format(cost),
-    ];
-    const row = document.createElement('tr');
-    values.forEach((value, index) => {
-      const cell = document.createElement(index === 0 ? 'th' : 'td');
-      if (index === 0) cell.scope = 'row';
-      if (index === 2) cell.className = 'leaderboard-rate';
-      cell.textContent = value;
-      row.append(cell);
-    });
-    rows.replaceChildren(row);
+    entries.sort((left, right) => right.resolution_rate - left.resolution_rate);
+    const latestCompletion = entries.reduce(
+      (latest, entry) => Math.max(latest, Date.parse(entry.completed_at)),
+      -Infinity,
+    );
+    rows.replaceChildren(...entries.map(createLeaderboardRow));
     detail.hidden = false;
-    detail.textContent = `评测完成于 ${completionFormat.format(new Date(entry.completed_at))}（北京时间）。模型费用以美元计，仅包含模型推理。`;
+    detail.textContent = `评测完成于 ${completionFormat.format(latestCompletion)}（北京时间）。模型费用以美元计，仅包含模型推理。`;
   } catch {
     status.textContent = '暂时无法读取榜单，请稍后刷新页面。';
   }

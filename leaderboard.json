@@ -1,14 +1,30 @@
-{
-  "dataset_version": "2.0.0",
-  "model": "openai/gpt-5-nano",
-  "agent": "codex",
-  "passed_trials": 1,
-  "total_trials": 2,
-  "resolution_rate": 0.5,
-  "input_tokens": 144353,
-  "output_tokens": 5524,
-  "tokens": 149877,
-  "model_cost_usd": 0.00416261,
-  "sandbox_cost_usd": null,
-  "completed_at": "2026-12-07T12:20:43.481Z"
-}
+[
+  {
+    "dataset_version": "2.0.0",
+    "model": "openai/gpt-5-nano",
+    "agent": "terminus-2",
+    "passed_trials": 2,
+    "total_trials": 2,
+    "resolution_rate": 1.0,
+    "input_tokens": 22816,
+    "output_tokens": 7752,
+    "tokens": 30568,
+    "model_cost_usd": 0.00376928,
+    "sandbox_cost_usd": null,
+    "completed_at": "2026-12-07T12:39:02.411Z"
+  },
+  {
+    "dataset_version": "2.0.0",
+    "model": "openai/gpt-5-nano",
+    "agent": "codex",
+    "passed_trials": 1,
+    "total_trials": 2,
+    "resolution_rate": 0.5,
+    "input_tokens": 144353,
+    "output_tokens": 5524,
+    "tokens": 149877,
+    "model_cost_usd": 0.00416261,
+    "sandbox_cost_usd": null,
+    "completed_at": "2026-12-07T12:20:43.481Z"
+  }
+]
